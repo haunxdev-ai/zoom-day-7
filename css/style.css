@@ -67,7 +67,8 @@ input:focus::placeholder {
 }
 
 .container {
-    max-width: 1170px;
+    max-width: 1200px;
+    padding: 0 15px;
     min-height: 100px;
     margin: 0 auto;
     flex-direction: column;
@@ -114,6 +115,10 @@ input:focus::placeholder {
     display: inline-block;
 }
 
+.logo-responsive {
+    display: none;
+}
+
 .submenu {
     background: #fff;
     min-width: 220px;
@@ -133,40 +138,42 @@ input:focus::placeholder {
 .action-btn {
     position: relative;
 }
+.action-btn label {
+    cursor: pointer;
+}
 
-.action-btn:active .submenu-second {
-    display: flex;
+.drawer {
+    display: none;
 }
 
 .submenu-second {
     background: #fff;
     min-width: 250px;
     display: none;
-    position: absolute;
+    position: fixed;
     height: 50px;
     right: -46px;
     top: 27px;
     align-items: center;
+    translate: -100%;
+    transition: translate ease 0.3s;
     padding: 3px;
 }
-
-.submenu-second input {
-    height: 40px;
-    width: 100%;
-    padding: 5px;
-    border: none;
-    outline: none;
-    border: 1px solid #00000017;
+.submenu-icon-search {
+    color: white;
+    cursor: pointer;
+    caret-color: transparent;
 }
 
-.submenu-second .submenu-icon-search {
-    height: 40px;
-    color: var(--header-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: var(--primary-color);
+#drawer-input:checked ~ .submenu-second i {
+    translate: 0;
+}
+
+#drawer-input:checked ~ .drawer {
+    display: block;
+    position: fixed;
+    right: 0;
+    top: 80px;
 }
 
 .submenu a {
@@ -278,6 +285,7 @@ h1.heading {
     margin-bottom: 60px;
     font-family: "Source Sans 3", sans-serif;
     font-size: 1rem;
+    flex-wrap: wrap;
 }
 
 .topic li {
@@ -324,6 +332,8 @@ h1.heading {
 }
 
 .wrap-content {
+    --columns: 3;
+
     display: flex;
     flex-wrap: wrap;
     max-width: 900px;
@@ -337,7 +347,7 @@ h1.heading {
 
 .inner-wrap-content {
     gap: 10px;
-    width: calc((100% - 60px) / 3);
+    width: calc((100% / var(--columns)) - 20px);
     border: 1px solid #00000017;
     display: flex;
     flex-direction: column;

@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="./css/retset.css" />
         <link rel="stylesheet" href="./css/style.css" />
+        <link rel="stylesheet" href="./css/responsive.css">
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -27,16 +28,38 @@
                 <div class="inner">
                     <div class="container header-container">
                         <div class="header">
-                            <a href="/">
-                                <img
-                                    src="./img/img-logo.webp"
-                                    alt=""
-                                    class="logo"
-                                />
-                            </a>
-                            <ul class="nav">
+                            <div class="logo">
+                                <a href="/">
+                                    <img
+                                        src="./img/img-logo.webp"
+                                        alt=""
+                                        class="logo"
+                                    />
+                                </a>
+                                <label for="drawer" class="drawer-open">
+                                    <i class="fa-solid fa-bars"></i>
+                                </label>
+                                
+                            </div>
+                            
+                            <input type="checkbox" hidden id="drawer">
+                            <div class="drawer-overlay"></div>
+                            <div class="nav-responsive">
+                                <a class="logo-responsive" href="/">
+                                    <img
+                                        src="./img/img-logo.webp"
+                                        alt=""
+                                        class="logo"
+                                    />
+                                </a>
+
+                                <label for="drawer" class="drawer-close">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </label>
+
+                                <ul class="nav">
                                 <li>
-                                    <a href="">Home</a>
+                                    <a href="#!">Home</a>
                                     <ul class="submenu">
                                         <li><a>Home version one</a></li>
                                         <li><a>Home version Two</a></li>
@@ -44,7 +67,7 @@
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">COURSES</a>
+                                    <a href="#!">COURSES</a>
                                      <ul class="submenu">
                                         <li>
                                             <a>Course 2 Column</a>
@@ -58,7 +81,7 @@
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">EVENTS</a>
+                                    <a href="#!">EVENTS</a>
                                      <ul class="submenu">
                                         <li>
                                             <a>Event List</a>
@@ -72,7 +95,7 @@
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">Pages</a>
+                                    <a href="#!">Pages</a>
                                      <ul class="submenu">
                                         <li><a>Our teachers</a></li>
                                         <li><a>teachers profile</a></li>
@@ -84,7 +107,7 @@
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">PORTFOLIO</a>
+                                    <a href="#!">PORTFOLIO</a>
                                      <ul class="submenu">
                                         <li><a>portfolio 2 column</a></li>
                                         <li><a>portfolio 3 column</a></li>
@@ -92,14 +115,14 @@
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">BLOG</a>
+                                    <a href="#!">BLOG</a>
                                      <ul class="submenu">
                                         <li><a>Blog</a></li>
                                         <li><a>Blog details</a></li>
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">SHOP</a>
+                                    <a href="#!">SHOP</a>
                                      <ul class="submenu">
                                         <li><a>Shop Page</a></li>
                                         <li><a>Shop Details</a></li>
@@ -107,24 +130,30 @@
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="">Contact</a>
+                                    <a href="#!">Contact</a>
                                 </li>
                             </ul>
+                            </div>
 
                             <div class="action-wrapper">
                                 <button class="action-btn">
-                                    <i class="fa-solid fa-magnifying-glass nav-search">
-                                            <form action="" class="submenu-second">
-                                                <input type="text" placeholder="Search...">
-                                                <i class="fa-solid fa-magnifying-glass submenu-icon-search"></i>
-                                            </form>
-                                    </i>
+                                    <label for="drawer-input">
+                                        <i class="fa-solid fa-magnifying-glass nav-search"></i>
+                                    </label>
                                 </button>
                                 <button class="action-btn">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                 </button>
                             </div>
                         </div>
+                        <input type="checkbox" id="drawer-input" hidden>
+                        <div class="drawer">
+                            <input action="" class="submenu-second">
+                                <input type="text" placeholder="Search...">
+                                <i class="fa-solid fa-magnifying-glass submenu-icon-search"></i>
+                            </input>
+                        </div>
+
                         <div class="header-content">
                             <h1 class="heading">COURSES</h1>
                             <ul class="breadcrumbs">
@@ -380,13 +409,15 @@
                     <div class="inner">
                         <div class="wrap-footer">
                             <div class="footer-start">
-                                <a href="/">
-                                <img
-                                    src="./img/img-logo.webp"
-                                    alt=""
-                                    class="logo"
-                                />
-                                </a>
+                                <div class="logo-footer-responsive">
+                                    <img
+                                        src="./img/img-logo.webp"
+                                        alt=""
+                                        class="logo"
+                                    />
+                                    <a href="/">
+                                    </a>
+                                </div>
                                 <p>Scholars provides universal access to the world’s best education, partnering with top universities and organizations to offer courses online.</p>
                                 <p>© 2017 Scholrs Inc. All rights reserved.</p>
                                 <ul class="appdownload">

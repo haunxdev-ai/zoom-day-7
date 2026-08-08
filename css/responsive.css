@@ -1,0 +1,141 @@
+.drawer-open,
+.drawer-close,
+.drawer-overlay {
+    display: none;
+}
+
+@media (max-width: 1061px) {
+    .nav > li > a {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-responsive {
+        position: fixed;
+        display: block;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 50%;
+        flex-direction: column;
+        background: #000;
+        translate: -101%;
+        transition: translate 1s ease;
+        display: flex;
+        align-items: center;
+        z-index: 99;
+    }
+
+    #drawer:checked ~ .nav-responsive {
+        translate: 0;
+    }
+
+    .drawer-close {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #fff;
+        padding: 20px 30px;
+        z-index: 999;
+    }
+
+    .nav {
+        flex-direction: column;
+        width: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .nav > li > a {
+        text-align: center;
+        padding: 20px 40px;
+        width: 100%;
+    }
+
+    .logo-responsive {
+        padding: 40px 30px;
+        display: block;
+    }
+
+    .logo {
+        padding: 10px;
+        display: block;
+    }
+
+    .drawer-open {
+        display: inline-block;
+        color: white;
+        padding: 20px;
+        font-size: 2rem;
+        margin-left: -20px;
+    }
+
+    .drawer-overlay {
+        position: fixed;
+        display: block;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity ease,
+            visibility ease;
+        transition-duration: 0.5s;
+    }
+
+    #drawer:checked ~ .drawer-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .submenu {
+        position: static;
+    }
+
+    .submenu a {
+        background: rgb(97, 97, 97);
+        color: aliceblue;
+    }
+}
+
+/* tablet */
+@media (max-width: 991.98px) {
+    .nav > li > a {
+        padding: 10px;
+    }
+
+    .wrap-content {
+        --columns: 2;
+    }
+}
+
+/* mobile */
+@media (max-width: 767.98px) {
+    .side-bar {
+        display: none;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+
+    .footer-middle {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .wrap-content {
+        --columns: 1;
+    }
+
+    .logo-footer-responsive {
+        margin: -10px;
+    }
+
+    .footer-end {
+        display: none;
+    }
+}
